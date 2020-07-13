@@ -78,18 +78,21 @@ THlib API手册：https://xrysnow.github.io/lstgx_THlib/index.html
  | 字符串值 | 数字值 | 形状 | a,b,rot的意义 |
  | - | - | - | - |
  | ‘circle’ | 0 | 圆 | a表示圆的半径 |
- | ‘obb’ | 1 | 矩形 | a,b表示半宽/半高，rot表示a的方向 |
- | ‘ellipse’ | 2 | 椭圆 | a,b表示半轴长，rot表示a的方向 |
- | ‘diamond’ | 3 | 菱形 | a,b表示半对角线长度，rot表示a的方向 |
- | ‘triangle’ | 4 | 等腰三角形 | a,b表示高/底的一半，rot表示a的方向 |
+ | ‘obb’ | 1 | 矩形 | a,b表示半宽/半高 |
+ | ‘ellipse’ | 2 | 椭圆 | a,b表示半轴长 |
+ | ‘diamond’ | 3 | 菱形 | a,b表示半对角线长度 |
+ | ‘triangle’ | 4 | 等腰三角形 | a,b表示高/底的一半 |
  | ‘point’ | 5 | 点 |  |
 
-* 增加了额外属性：res, blend, color, A, R, G, B, rm, light，需要使用xclass定义类来启用。
+ 注意`rot`属性总是表示`a`轴的方向。
+
+* 增加了额外属性：res, rc, blend, color, A, R, G, B, rm, light，需要使用xclass定义类来启用。
 * 增加了额外属性：z, dz, vz, az, zscale, quat，需要使用xclass定义类并继承object3d来启用。
-* res属性：只读，绑定字体或粒子资源时返回一个对象，该对象从属于游戏对象。
-* 绑定字体资源时，res属性返回cocos::Label对象，通过self.res:setString()设置字符串，文档见doc/cocos/cc_2d/Label.lua。
-* 绑定粒子资源时，res属性返回粒子池对象，可以读写其参数，文档见doc/lstg/particle_pool.lua。
-* 绑定纹理资源时，res属性返回顶点数据指针，指向一个cocos::V3F_C4B_T2F数组，文档见doc/cocos/lua.lua。注意该指针没有越界保护。只读。
+* res属性：与img属性相同。
+* rc属性：只读，绑定字体/粒子/纹理资源时返回一个对象，该对象从属于游戏对象。
+  * 绑定字体资源时，res属性返回cocos::Label对象，通过self.res:setString()设置字符串，文档见doc/cocos/cc_2d/Label.lua。
+  * 绑定粒子资源时，res属性返回粒子池对象，可以读写其参数，文档见doc/lstg/particle_pool.lua。
+  * 绑定纹理资源时，res属性返回顶点数据指针，指向一个cocos::V3F_C4B_T2F数组，文档见doc/cocos/lua.lua。注意该指针没有越界保护。只读。
 * blend属性：设置默认渲染的混合模式，设置后不再使用绑定资源提供的默认混合模式。返回混合模式对象。可设置混合模式对象、名称或ID。
 * color属性：设置默认渲染的混合颜色，设置后不再使用绑定资源提供的默认混合颜色。返回颜色对象。可设置颜色对象。
 * A, R, G, B属性：读写color属性的a, r, g, b分量。返回数值。可设置数值。

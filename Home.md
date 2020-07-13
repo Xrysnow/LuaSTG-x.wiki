@@ -4,7 +4,7 @@ LuaSTG-x is an multi-platform game engine based on [cocos2d-x](https://github.co
 
 ## Compatibility with LuaSTGPlus
 
-LuaSTG-x provides nearly all C API of LuaSTGPlus and most of them are identical in feature. Lua scripts (THlib) is based on er+1.02 with a few changes. It's compatible with most games made for er+1.02 except those use cunstom shaders. See `API change` section for more information.
+LuaSTG-x provides nearly all C API of LuaSTGPlus and most of them are identical in feature. Lua scripts (THlib) is based on er+1.02 with a few changes. It's compatible with most games made for er+1.02 except those use custom shaders. See `API change` section for more information.
 
 ## C++ part of engine
 
