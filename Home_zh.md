@@ -99,7 +99,7 @@ THlib API手册：https://xrysnow.github.io/lstgx_THlib/index.html
 * rm属性：设置默认渲染时使用的渲染模式。可设置RenderMode对象或对应名字。
 * light属性：
  * 设置数字时，会将游戏对象的光照标志设置为该值，默认值为0。
- * 设置cocos::BaseLight对象时，游戏对象会持有该对象并成为光源。当某一游戏对象的光照标志与光源的光照标志做与运算不为0时，则计算光照并设置该游戏对象使用的着色器中的变量。光源的默认光照标志为1，需通过cocos对象的方法设置。可参考[此处](https://docs.cocos2d-x.org/cocos2d-x/v4/zh/3d/lighting.html)。
+ * 设置cocos::BaseLight对象时，游戏对象会持有该对象并成为光源。当某一游戏对象的光照标志与光源的光照标志做与运算不为0时，则计算光照并设置该游戏对象使用的着色器中的变量。光源的默认光照标志为1，需通过cocos对象的方法设置。可参考[此处](https://docs.cocos.com/cocos2d-x/v4/manual/zh/3d/lighting.html)。
  * 若已设置光源，返回cocos对象，类型与设置时相同。若已设置光照标志，返回光照标志的值。若均设置则返回前者。若均未设置返回nil。
  * 引擎提供了基于法线贴图的光照着色器，将shader属性设置为'lstg.light'即可使用。
 * z, dz, vz, az, zscale属性：读写z轴方向上的变换属性。返回数值。可设置数值（dz为只读）。
@@ -112,7 +112,7 @@ THlib API手册：https://xrysnow.github.io/lstgx_THlib/index.html
 ### 渲染模式
 
 * LuaSTG-x使用渲染模式RenderMode来定义游戏对象的渲染方式，接口见doc/x/RenderMode.lua。内置的渲染模式由lua代码创建，自定义的渲染模式也可以方便地创建。
-* 渲染模式由[着色器对象](https://docs.cocos2d-x.org/cocos2d-x/v4/zh/advanced_topics/shaders.html)（[顶点着色器+像素着色器](http://docs.cocos2d-x.org/cocos2d-x/zh/advanced_topics/shaders.html)），[混合系数](https://www.khronos.org/registry/OpenGL-Refpages/es3/html/glBlendFunc.xhtml)和[混合操作](https://www.khronos.org/registry/OpenGL-Refpages/es3/html/glBlendEquation.xhtml)组成。
+* 渲染模式由[着色器对象](https://docs.cocos.com/cocos2d-x/v4/manual/zh/advanced_topics/shaders.html)（顶点着色器+像素着色器），[混合系数](https://www.khronos.org/registry/OpenGL-Refpages/es3/html/glBlendFunc.xhtml)和[混合操作](https://www.khronos.org/registry/OpenGL-Refpages/es3/html/glBlendEquation.xhtml)组成。
 * 自定义的渲染模式可以使用CreateRenderMode函数创建。
 * 对于接受渲染模式参数的接口，可以传入渲染模式对象或其名称。
 
@@ -123,12 +123,12 @@ THlib API手册：https://xrysnow.github.io/lstgx_THlib/index.html
 * 主要功能：双向伸缩，修改/获取每个节点的位置/宽度/颜色，限制节点个数或总长度，严格碰撞检测，逐节点着色，以纹理或图像精灵渲染。
 * 修改/获取节点属性时，支持正向（从1开始）和反向（从-1开始）索引，分别表示从头部/尾部起的索引位置。
 * 当从头部/尾部添加节点时，若添加后超过节点个数限制或总长度限制，会从另一侧移除节点直到满足限制。节点个数限制的最大值为512。
-* 渲染函数提供1个重载，当传入图像精灵对象时，会根据其状态设置渲染时使用的混合模式和颜色。
+* 渲染函数提供1个重载，当传入图像精灵对象时，会根据其状态设置渲染时使用的渲染模式和颜色。
 
   | 渲染函数 |
   |---|
   | render(sprite) |
-  | render(texture, blendMode, color, tex_left, tex_top, tex_width, tex_height) |
+  | render(texture, renderMode, color, tex_left, tex_top, tex_width, tex_height) |
 
 * 渲染时的着色方式由2个参数控制：着色模式和着色混合模式。它们控制了渲染时如何根据渲染函数传入的颜色和节点的颜色来决定渲染颜色，可以通过setColorMode函数设置，默认值均为0。
 
