@@ -90,7 +90,7 @@ Game inspector provides many utilities. Now it will only show on desktop platfor
 
 * New properties: `res`, `rc`, `rm`, `color`, `A`, `R`, `G`, `B`, `rm`, `light`. Only enabled when game class is defined with `xclass`.
 * New properties: `z`, `dz`, `vz`, `az`, `zscale`, `quat`. Only enabled when game class is defined with `xclass` and inherits `object3d`.
-* `res`: same as the `img` property.
+* `res`: Returns resource object bind to the game object. Same as the `img` property when assigned.
 * `rc`: reaource component, readonly. Returns when a font/particle/texture resource is bind to the game object.
   * font resource: returns `cocos::Label` object. See doc at `doc/cocos/cc_2d/Label.lua`.
   * font resource: returns `ParticlePool` object. See doc at `doc/lstg/particle_pool.lua`.

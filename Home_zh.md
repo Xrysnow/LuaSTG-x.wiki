@@ -88,7 +88,7 @@ THlib API手册：https://xrysnow.github.io/lstgx_THlib/index.html
 
 * 增加了额外属性：res, rc, blend, color, A, R, G, B, rm, light，需要使用xclass定义类来启用。
 * 增加了额外属性：z, dz, vz, az, zscale, quat，需要使用xclass定义类并继承object3d来启用。
-* res属性：与img属性相同。
+* res属性：返回绑定的资源对象。赋值时与img属性相同。
 * rc属性：只读，绑定字体/粒子/纹理资源时返回一个对象，该对象从属于游戏对象。
   * 绑定字体资源时，res属性返回cocos::Label对象，通过self.res:setString()设置字符串，文档见doc/cocos/cc_2d/Label.lua。
   * 绑定粒子资源时，res属性返回粒子池对象，可以读写其参数，文档见doc/lstg/particle_pool.lua。
