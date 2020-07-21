@@ -4,7 +4,14 @@
 开发中
 
 * 增加可视化游戏编辑器
-* imgui模块更新，支持多窗口、Markdown、文本编辑器和implot
+* 更新imgui模块，支持多窗口、Markdown、文本编辑器和implot
+* ResAnimation支持创建cocos动画
+* ResParticle支持创建cocos粒子
+* 游戏对象支持继承类的内容
+* 增加系统和硬件信息获取功能
+* 增加获取编译日期功能
+* 导出XXHash32和RC4XOR函数
+* 更新大量Lua脚本
 * 修复若干bug
 
 ### TP7.1
