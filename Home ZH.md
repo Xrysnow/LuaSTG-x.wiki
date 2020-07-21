@@ -35,9 +35,9 @@ LuaSTG-x提供了LuaSTGPlus所提供的所有C接口，大多数接口能够实�
 
 ## 关于Lua部分
 
-Lua API手册：https://xrysnow.github.io/lstgx_LuaCore/index.html
+Lua API手册：https://xrysnow.github.io/lstgx_Doc
 
-THlib API手册：https://xrysnow.github.io/lstgx_THlib/index.html
+THlib API手册：https://xrysnow.github.io/lstgx_THlib
 
 * THlib的大部分代码来自er+1.02。
 * `plus`模块等原有代码做了一定修改，`core.lua`做了拆分，THlib微调，增加了大量辅助开发的代码（在`src`和`data/x`下）。

@@ -16,7 +16,7 @@ Main features:
 * Multi-platform video engine supports basic playback
 * Load scene made by Cocos Creator
 * 3D model support from cocos
-* Powerful particle system from cocos. Here is a visual editor: http://particle2dx.com
+* Powerful particle system from cocos. A visual editor: http://particle2dx.com
 * Live2D support from Cubism 4 SDK
 * Full ImGui integration
 * Console window on desktop platforms. `print` function in Lua will output there
@@ -35,9 +35,9 @@ Small features:
 
 ## Lua part of engine
 
-Lua API doc: https://xrysnow.github.io/lstgx_LuaCore/index.html
+Lua API document: https://xrysnow.github.io/lstgx_Doc
 
-THlib API doc: https://xrysnow.github.io/lstgx_THlib/index.html
+THlib API document: https://xrysnow.github.io/lstgx_THlib
 
 * THlib comes from er+1.02
 * Some old scripts were modified and many new scripts were added
