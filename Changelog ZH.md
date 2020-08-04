@@ -3,16 +3,21 @@
 ### TP8.0
 开发中
 
-* 增加可视化游戏编辑器
-* 更新imgui模块，支持多窗口、Markdown、文本编辑器和implot
-* ResAnimation支持创建cocos动画
-* ResParticle支持创建cocos粒子
-* 游戏对象支持继承类的内容
-* 增加系统和硬件信息获取功能
-* 增加获取编译日期功能
-* 导出XXHash32和RC4XOR函数
-* 更新大量Lua脚本
-* 修复若干bug
+* [新增] 增加可视化游戏编辑器
+* [更新] ImGui：更新ImGui
+* [新增] ImGui：支持多窗口
+* [新增] ImGui：支持markdown
+* [新增] ImGui：增加文本编辑器
+* [新增] ImGui：增加implot
+* [新增] 引擎：增加ResAnimation::newCocosAnimation()
+* [新增] 引擎：增加ResParticle::newCocosParticle()
+* [新增] 引擎：游戏对象支持继承类的内容
+* [新增] 引擎：增加系统和硬件信息获取功能
+* [新增] 引擎：增加获取编译日期功能
+* [新增] 引擎：增加lstg.XXHash32()
+* [新增] 引擎：增加lstg.RC4XOR()
+* [更新] Lua：更新大量脚本
+* [修复] 修复若干bug
 
 ### TP7.1
 20200528

@@ -58,8 +58,8 @@
  | GetKeyState |  |
  | GetLastChar | 暂未实现 |
  | GetLastKey |  |
- | GetMousePosition | 新增 |
- | GetMouseState | 新增 |
+ | GetMousePosition |  |
+ | GetMouseState |  |
 
 ### 对象控制函数
 

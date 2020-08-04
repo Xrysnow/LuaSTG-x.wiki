@@ -64,8 +64,8 @@ In following forms:
  | GetKeyState |  |
  | GetLastChar | N/A |
  | GetLastKey |  |
- | GetMousePosition | New |
- | GetMouseState | New |
+ | GetMousePosition |  |
+ | GetMouseState |  |
 
 ### Object functions
 
