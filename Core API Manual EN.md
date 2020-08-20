@@ -36,7 +36,7 @@ Holds command line arguments as an array of string.
 ### Type
 table
 
-## ARGS
+## _ARGS
 
 \[X\]
 
