@@ -8,7 +8,7 @@ To get full API document of [LuaSTG-x](/wiki/LuaSTG-x "LuaSTG-x"), please visit 
 
 ## Legend
 
-| Mark | Descrption |
+| Mark | Description |
 | - | - |
 | \[P\] | This API is avalible in LuaSTGPlus. |
 | \[X\] | This API is avalible in LuaSTG-x. |
