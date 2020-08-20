@@ -16,6 +16,35 @@ To get full API document of [LuaSTG-x](/wiki/LuaSTG-x "LuaSTG-x"), please visit 
 | (P) | Following descriptions only apply for LuaSTGPlus. |
 | (X) | Following descriptions only apply for LuaSTG-x. |
 
+# Global Variables
+
+## lstg
+
+\[P\] \[X\]
+
+Holds API functions and many script stuff. Functions will be exported to global space at launch.
+
+### Type
+table
+
+## args
+
+\[P\]
+
+Holds command line arguments as an array of string.
+
+### Type
+table
+
+## ARGS
+
+\[X\]
+
+Holds command line arguments as an array of string.
+
+### Type
+table
+
 # Frame Control
 
 ## SetWindowed(isWindowed)
