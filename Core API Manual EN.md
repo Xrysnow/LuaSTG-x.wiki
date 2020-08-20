@@ -313,10 +313,10 @@ If an object (in group) A collides another object (in group) B, its **colli()** 
 ### Parameters
 
 **A**
-number
+number/object
 
 **B**
-number
+number/object
 
 ## UpdateXY()
 
@@ -2352,10 +2352,10 @@ Multiply components with a number.
 ### Parameters
 
 **lhs**
-Color
+Color/number
 
 **rhs**
-Color
+Color/number
 
 ### Returns
 
