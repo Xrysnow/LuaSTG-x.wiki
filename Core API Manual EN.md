@@ -156,7 +156,7 @@ Load zip pack at **path** with an optional password.
 
 Will throw an error if failed.
 
-Detail
+### Detail
 
 Zip pack loaded later will have higher priority. So you can override files in previous packs.
 
@@ -243,7 +243,8 @@ number
 Update all game objects.
 
 **Do not invoke in coroutine.**
-Detail
+
+### Detail
 
 Update properties in the following order:
 
@@ -308,6 +309,7 @@ If an object (in group) A collides another object (in group) B, its **colli()** 
 *   (X) **A** and **B** can be either group ID or object.
 
 **Do not invoke in coroutine.**
+
 ### Parameters
 
 **A**
@@ -329,7 +331,8 @@ Update following properties of all objects: dx, dy, lastx, lasty, rot (when navi
 Update following properties of all objects: timer, ani\_timer. Trim objects marked as **del** or **kill**.
 
 **Do not invoke in coroutine.**
-Detail
+
+### Detail
 
 You can set **status** property of an object to "normal" to preserve it.
 
@@ -338,91 +341,34 @@ You can set **status** property of an object to "normal" to preserve it.
 \[P\] \[X\] \[static\]  
 Create a game object.
 
-Detail
+### Detail
 
 Create a game object based on **class** and invoke **init()** callback.
 
 Created object will have following properties:
 
-x, y
-
-coordinates
-
-dx, dy
-
-difference of coordinates from last update (read-only)
-
-rot
-
-orientation (in degrees)
-
-omiga
-
-angular velocity of orientation
-
-timer
-
-update counter
-
-vx, vy
-
-velocity
-
-ax, ay
-
-acceleration
-
-layer
-
-render layer
-
-group
-
-collision group
-
-hide
-
-if object will not be rendered
-
-bound
-
-if object will be marked at boundary check
-
-navi
-
-if orientation will be updated according to velocity
-
-colli
-
-if object will be involved in collision check
-
-status
-
-status of object, can be "del", "kill" or "normal"
-
-hscale, vscale
-
-scale of horizontal and verticle
-
-class
-
-class of the object
-
-a, b
-
-size of collision box
-
-rect
-
-if collision box is rectangle
-
-img
-
-name of renderable resource on the object
-
-ani
-
-animation timer (read-only)
+| Property | Description |
+|-|-|
+| x, y | coordinates |
+| dx, dy | difference of coordinates from last update (read-only) |
+| rot | orientation (in degrees) |
+| omiga | angular velocity of orientation |
+| timer | update counter |
+| vx, vy | velocity |
+| ax, ay | acceleration |
+| layer | render layer |
+| group | collision group |
+| hide | if object will not be rendered |
+| bound | if object will be marked at boundary check |
+| navi | if orientation will be updated according to velocity |
+| colli | if object will be involved in collision check |
+| status | status of object, can be "del", "kill" or "normal" |
+| hscale, vscale | scale of horizontal and verticle |
+| class | class of the object |
+| a, b | size of collision box |
+| rect | if collision box is rectangle |
+| img | name of renderable resource on the object |
+| ani | animation timer (read-only) |
 
 Index **1** and **2** of the object will be **class** and internal ID, do not modify them.
 
@@ -735,7 +681,7 @@ number
 \[P\] \[X\] \[static\]  
 Get particle emit frequency on **object** (count per second).
 
-Detail
+### Detail
 
 Particle emitter will always step by 1/60 seconds.
 
@@ -786,7 +732,7 @@ All load function will load resource into current activated pool. Resource will 
 8.  Shader
 9.  Render target
 
-Shader
+**Shader**
 
 (P) Shaders are in FX format of D3D9, written in HLSL. They use "binding" annotations to accept variables from lua scripts.
 
@@ -804,7 +750,7 @@ lstg::Color: interpreted as a float4 value
 
 (X) Shader can be used for post effect and **RenderMode** of each object.
 
-RenderTarget
+**RenderTarget**
 
 **RenderTarget** will always be the same size as game resolution.
 
@@ -845,7 +791,7 @@ string
 \[P\] \[X\] \[static\]  
 Returns name of the pool where a resource is located. Usually used to check if a resource exists.
 
-Detail
+### Detail
 
 Will search in **global** pool at first, then **stage** pool.
 
@@ -918,7 +864,7 @@ Load a image resource from a texture resource.
 
 *   **a, b, rect** specifies parameters of the collision box.
 
-Detail
+### Detail
 
 When a image is assigned to **img** property of an object, collision box parameters will be assigned to the object.
 
@@ -1135,7 +1081,7 @@ Load a texture font resource.
 
 *   (P) **bind\_tex** specifies texture path, only used by fancy2d format.
 
-Detail
+### Detail
 
 (P) Supports HGE format and fancy2d format.
 
@@ -1209,7 +1155,7 @@ Load a sound resource.
 
 *   (X) Supports WAV, OGG, MP3 and FLAC format. WAV format is recommended.
 
-Detail
+### Detail
 
 **Sound** will be loaded into memory entirely. Please avoid using big audio files.
 
@@ -1234,7 +1180,7 @@ Load a music resource.
 
 *   (X) Supports WAV, OGG, MP3 and FLAC format. OGG format is recommended.
 
-Detail
+### Detail
 
 **Music** will not be loaded into memory entirely.
 
@@ -1375,7 +1321,7 @@ number
 \[P\] \[X\] \[static\]  
 Set orthogonal projection.
 
-Detail
+### Detail
 
 (P) Z range will be \[0, 1\].
 
@@ -1559,7 +1505,7 @@ Render a texture font resource.
 
 Will be affected by the global scale factor.
 
-Detail
+### Detail
 
 Values for **align**:
 
@@ -1596,7 +1542,7 @@ number \[optional\] Default is **5**.
 \[P\] \[X\] \[static\]  
 Render a texture resource.
 
-Detail
+### Detail
 
 vertex1-4 specify vertices and shoudl have following fields:
 
@@ -1691,7 +1637,7 @@ number \[optional\] Default is **1**.
 \[P\] \[X\] \[static\]  
 Push a render target into render target stack and use it as render output.
 
-Detail
+### Detail
 
 Render targets are managed by a stack so it's possible to use them nestedly.
 
@@ -1719,7 +1665,7 @@ Apply post effect and render result to screen. Values in **args** will be passed
 
 **blend** specifies how result will be rendered.
 
-Detail
+### Detail
 
 (P) Only the first 'technique' will be used in the shader.
 
@@ -1797,7 +1743,7 @@ Play a sound resource.
 
 *   **pan** specifies channel balance, the range is \[-1, 1\].
 
-Detail
+### Detail
 
 A **sound** will be interrupted if it's played again.
 
@@ -1985,7 +1931,7 @@ number
 \[P\] \[X\] \[static\]  
 Check if key corresponding to **code** is pressed.
 
-Detail
+### Detail
 
 *   (P) **code** is **VK\_CODE** defined by microsoft.
 *   (X) **code** is **EventKeyboard::KeyCode** defined by cocos.
@@ -2594,7 +2540,7 @@ Do collision check with a fake object as if it has given properties.
 
 Returns **true** is there is collision.
 
-Detail
+### Detail
 
 Each node will be treated as a circle whose radius is half of the width.
 
