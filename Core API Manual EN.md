@@ -1,5 +1,3 @@
-[toc]
-
 # Introduction
 
 This page shows documents of core API of LuaSTG, including Plus and X version.
@@ -10,71 +8,69 @@ To get full API document of [LuaSTG-x](/wiki/LuaSTG-x "LuaSTG-x"), please visit 
 
 ## Legend
 
-Mark | Descrption
-- | -
-\[P\] | This API is avalible in LuaSTGPlus.
-\[X\] | This API is avalible in LuaSTG-x.
-\[static\] | This API is a static function.
-(P) | Following descriptions only apply for LuaSTGPlus.
-(X) | Following descriptions only apply for LuaSTG-x.
+| Mark | Descrption |
+| - | - |
+| \[P\] | This API is avalible in LuaSTGPlus. |
+| \[X\] | This API is avalible in LuaSTG-x. |
+| \[static\] | This API is a static function. |
+| (P) | Following descriptions only apply for LuaSTGPlus. |
+| (X) | Following descriptions only apply for LuaSTG-x. |
 
-# API List
+# Frame Control
 
-## Frame Control
-
-### SetWindowed(isWindowed)
+## SetWindowed(isWindowed)
 
 \[P\] \[X\] \[static\] \[deprecated in X\]  
 Set the engine windowed or full-screen. **true** for windowed and **false** for full-screen. Default is **true**.
 
 *   (P) Can only be invoked during launch instead of runtime.
 
-Parameters
+### Parameters
 
 **isWindowed**
 boolean
 
-### SetFPS(targetFPS)
+## SetFPS(targetFPS)
 
 \[P\] \[X\] \[static\]  
 Set target FPS. Default is **60**.
 
 *   (P) Can only be invoked during launch instead of runtime.
 
-Parameters
+### Parameters
 
 **targetFPS**
 number
 
-### GetFPS()
+## GetFPS()
 
 \[P\] \[X\] \[static\]  
 Get current FPS.
 
-Returns
+### Returns
 
 number
 
-### SetVsync(isEnable)
+## SetVsync(isEnable)
 
 \[P\] \[X\] \[static\]  
 Set V-Sync. Default is **true**.
 
 *   (P) Can only be invoked during launch instead of runtime.
 
-Parameters
+### Parameters
 
 **isEnable**
 boolean
 
-### SetResolution(width, height)
+## SetResolution(width, height)
 
 \[P\] \[X\] \[static\]  
 Set window resolution (size) if game is windowed. Default is **640, 480**.
 
 *   (P) Can only be invoked during launch instead of runtime.
 
-Parameters
+### Parameters
 
 **width**
 number
@@ -82,14 +78,14 @@ number
 **height**
 number
 
-### ChangeVideoMode(width, height, windowed, vsync)
+## ChangeVideoMode(width, height, windowed, vsync)
 
 \[P\] \[X\] \[static\]  
 Change video parameters. Returns **true** if success, otherwise returns **false** and restore last parameters.
 
 *   (P) Can only be invoked during runtime.
 
-Parameters
+### Parameters
 
 **width**
 number
@@ -103,11 +99,11 @@ boolean
 **vsync**
 boolean
 
-Returns
+### Returns
 
 boolean
 
-### SetSplash(boolean)
+## SetSplash(boolean)
 
 \[P\] \[X\] \[static\]  
 Set if the mouse cursor is displayed in game window.
@@ -115,11 +111,11 @@ Set if the mouse cursor is displayed in game window.
 *   (P) Default is **false**.
 *   (X) Default is **true**.
 
-Parameters
+### Parameters
 
 **boolean**
 
-### SetTitle(title)
+## SetTitle(title)
 
 \[P\] \[X\] \[static\]  
 Set the caption of window.
@@ -127,33 +123,33 @@ Set the caption of window.
 *   (P) Default is **"LuaSTGPlus"**.
 *   (X) Default is **"LuaSTG-x"**.
 
-Parameters
+### Parameters
 
 **title**
 string
 
-### SystemLog(string)
+## SystemLog(string)
 
 \[P\] \[X\] \[static\]  
 Write string to log file.
 
-Parameters
+### Parameters
 
 **string**
 string
 
-### Print(...)
+## Print(...)
 
 \[P\] \[X\] \[static\]  
 
 *   (P) Write values to log file.
 *   (X) Print values to console on desktop platforms. Write values to log file on mobile platforms.
 
-Parameters
+### Parameters
 
 **...**
 
-### LoadPack(path, password)
+## LoadPack(path, password)
 
 \[P\] \[X\] \[static\]  
 Load zip pack at **path** with an optional password.
@@ -168,7 +164,7 @@ Zip file will be occupied after loaded.
 
 Files required by engine will be searched in packs at first, then local path.
 
-Parameters
+### Parameters
 
 **path**
 string
@@ -176,26 +172,26 @@ string
 **password**
 string \[optional\]
 
-### UnloadPack(path)
+## UnloadPack(path)
 
 \[P\] \[X\] \[static\]  
 Unload zip pack loaded at **path**.
 
 Will NOT throw an error if failed.
 
-Parameters
+### Parameters
 
 **path**
 string
 
-### ExtractRes(path, target)
+## ExtractRes(path, target)
 
 \[P\] \[X\] \[static\]  
 Extract files in pack to local path.
 
 Will throw an error if failed.
 
-Parameters
+### Parameters
 
 **path**
 string
@@ -203,19 +199,19 @@ string
 **target**
 string
 
-### DoFile(path)
+## DoFile(path)
 
 \[P\] \[X\] \[static\]  
 Execute script at **path**. Similar to **dofile()** of Lua.
 
 Will throw an error if script not exists, failed to compile or failed to execute.
 
-Parameters
+### Parameters
 
 **path**
 string
 
-### ShowSplashWindow(path)
+## ShowSplashWindow(path)
 
 \[P\] \[X\] \[static\] \[deprecated in X\]  
 
@@ -225,23 +221,23 @@ Will use default picture if failed or **path** not passed.
 
 *   (X) Do nothing.
 
-Parameters
+### Parameters
 
 **path**
 string \[optional\] Path of picture file.
 
-## Game Object Pool
+# Game Object Pool
 
-### GetnObj()
+## GetnObj()
 
 \[P\] \[X\] \[static\]  
 Get game object count.
 
-Returns
+### Returns
 
 number
 
-### ObjFrame()
+## ObjFrame()
 
 \[P\] \[X\] \[static\]  
 Update all game objects.
@@ -263,7 +259,7 @@ rot += omiga
 
 Update paritle system if there is
 
-### ObjRender()
+## ObjRender()
 
 \[P\] \[X\] \[static\]  
 Render all game objects. Will invoke **rander()** callback one by one.
@@ -272,12 +268,12 @@ Object with smaller **layer** property will be rendered first.
 
 **Do not invoke in coroutine.**
 
-### SetBound(left, right, bottom, top)
+## SetBound(left, right, bottom, top)
 
 \[P\] \[X\] \[static\]  
 Set boundary of stage.
 
-Parameters
+### Parameters
 
 **left**
 number
@@ -291,7 +287,7 @@ number
 **top**
 number
 
-### BoundCheck()
+## BoundCheck()
 
 \[P\] \[X\] \[static\]  
 Do boundary check and mark objects outside boundary as **del** status.
@@ -300,7 +296,7 @@ An object will not be marked if **bound** property is **false**.
 
 **Do not invoke in coroutine.**
 
-### CollisionCheck(A, B)
+## CollisionCheck(A, B)
 
 \[P\] \[X\] \[static\]  
 Do collision chekc on group A and B.
@@ -312,7 +308,7 @@ If an object (in group) A collides another object (in group) B, its **colli()** 
 *   (X) **A** and **B** can be either group ID or object.
 
 **Do not invoke in coroutine.**
-Parameters
+### Parameters
 
 **A**
 number
@@ -320,14 +316,14 @@ number
 **B**
 number
 
-### UpdateXY()
+## UpdateXY()
 
 \[P\] \[X\] \[static\]  
 Update following properties of all objects: dx, dy, lastx, lasty, rot (when navi is **true**).
 
 **Do not invoke in coroutine.**
 
-### AfterFrame()
+## AfterFrame()
 
 \[P\] \[X\] \[static\]  
 Update following properties of all objects: timer, ani\_timer. Trim objects marked as **del** or **kill**.
@@ -337,7 +333,7 @@ Detail
 
 You can set **status** property of an object to "normal" to preserve it.
 
-### New(class)
+## New(class)
 
 \[P\] \[X\] \[static\]  
 Create a game object.
@@ -450,19 +446,19 @@ Callbacks will be invoked when corresponding event happens.
 
 The upper limit of object count is 32768. An error will be thrown if it exceeds.
 
-Parameters
+### Parameters
 
 **class**
 table
 
-### Del(object, ...)
+## Del(object, ...)
 
 \[P\] \[X\] \[static\]  
 Mark object as **del** status and invoke **del()** callback.
 
 Parameters passed after **object** will be passed to **del()** callback.
 
-Parameters
+### Parameters
 
 **object**
 
@@ -470,14 +466,14 @@ Parameters
 
 \[optional\]
 
-### Kill(object, ...)
+## Kill(object, ...)
 
 \[P\] \[X\] \[static\]  
 Mark object as **kill** status and invoke **kill()** callback.
 
 Parameters passed after **object** will be passed to **kill()** callback.
 
-Parameters
+### Parameters
 
 **object**
 
@@ -485,33 +481,33 @@ Parameters
 
 \[optional\]
 
-### IsValid(object)
+## IsValid(object)
 
 \[P\] \[X\] \[static\]  
 Check if object is valid (not trimmed).
 
-Parameters
+### Parameters
 
 **object**
 
-### GetV(object)
+## GetV(object)
 
 \[P\] \[X\] \[static\]  
 Returns magnitude and direction (in degrees) of object velocity.
 
-Parameters
+### Parameters
 
 **object**
-Returns
+### Returns
 
 number,number
 
-### SetV(object, magnitude, direction, updateRot)
+## SetV(object, magnitude, direction, updateRot)
 
 \[P\] \[X\] \[static\]  
 Set magnitude and direction (in degrees) of object velocity. Will update **rot** property if updateRot is **true**.
 
-Parameters
+### Parameters
 
 **object**
 object
@@ -525,12 +521,12 @@ number
 **updateRot**
 boolean
 
-### SetImgState(object, blend, a, r, g, b)
+## SetImgState(object, blend, a, r, g, b)
 
 \[P\] \[X\] \[static\]  
 Set parameters of the renderable resource bind to **object**.
 
-Parameters
+### Parameters
 
 **object**
 
@@ -549,12 +545,12 @@ number
 **b**
 number
 
-### Angle(a, b)
+## Angle(a, b)
 
 \[P\] \[X\] \[static\]  
 Returns angle of two objects in degrees.
 
-Parameters
+### Parameters
 
 **a**
 object
@@ -562,16 +558,16 @@ object
 **b**
 object
 
-Returns
+### Returns
 
 number
 
-### Angle(x1, y1, x2, y2)
+## Angle(x1, y1, x2, y2)
 
 \[P\] \[X\] \[static\]  
 Returns angle of two points in degrees.
 
-Parameters
+### Parameters
 
 **x1**
 number
@@ -585,16 +581,16 @@ number
 **y2**
 number
 
-Returns
+### Returns
 
 number
 
-### Dist(a, b)
+## Dist(a, b)
 
 \[P\] \[X\] \[static\]  
 Returns distance between two objects.
 
-Parameters
+### Parameters
 
 **a**
 object
@@ -602,16 +598,16 @@ object
 **b**
 object
 
-Returns
+### Returns
 
 number
 
-### Dist(x1, y1, x2, y2)
+## Dist(x1, y1, x2, y2)
 
 \[P\] \[X\] \[static\]  
 Returns distance between (x1,y1) and (x2,y2).
 
-Parameters
+### Parameters
 
 **x1**
 number
@@ -625,16 +621,16 @@ number
 **y2**
 number
 
-Returns
+### Returns
 
 number
 
-### BoxCheck(object, left, right, top, bottom)
+## BoxCheck(object, left, right, top, bottom)
 
 \[P\] \[X\] \[static\]  
 Check if position of **object** is in the given range.
 
-Parameters
+### Parameters
 
 **object**
 
@@ -650,32 +646,32 @@ number
 **bottom**
 number
 
-Returns
+### Returns
 
 boolean
 
-### ResetPool()
+## ResetPool()
 
 \[P\] \[X\] \[static\]  
 Trim all game objects immediately.
 
-### DefaultRenderFunc(object)
+## DefaultRenderFunc(object)
 
 \[P\] \[X\] \[static\]  
 Default render function for a game object.
 
-Parameters
+### Parameters
 
 **object**
 
-### NextObject(groupid, id)
+## NextObject(groupid, id)
 
 \[P\] \[X\] \[static\]  
 Iterates objects in a group if groupid is valid, otherwise iterates all objects.
 
 This is manual version of **ObjList()**.
 
-Parameters
+### Parameters
 
 **groupid**
 number
@@ -683,11 +679,11 @@ number
 **id**
 number
 
-Returns
+### Returns
 
 number,object
 
-### ObjList(groupid)
+## ObjList(groupid)
 
 \[P\] \[X\] \[static\]  
 Returns an iterator that go through objects in a group.
@@ -695,46 +691,46 @@ Returns an iterator that go through objects in a group.
 Example
 
 **for \_, obj in ObjList(GROUP\_ITEM) do ... end**
-Parameters
+### Parameters
 
 **groupid**
 number
 
-Returns
+### Returns
 
 function
 
-### ParticleFire(object)
+## ParticleFire(object)
 
 \[P\] \[X\] \[static\]  
 Start particle emitter on **object**.
 
-Parameters
+### Parameters
 
 **object**
 
-### ParticleStop(object)
+## ParticleStop(object)
 
 \[P\] \[X\] \[static\]  
 Stop particle emitter on **object**.
 
-Parameters
+### Parameters
 
 **object**
 
-### ParticleGetn(object)
+## ParticleGetn(object)
 
 \[P\] \[X\] \[static\]  
 Returns current particle count on **object**.
 
-Parameters
+### Parameters
 
 **object**
-Returns
+### Returns
 
 number
 
-### ParticleGetEmission(object)
+## ParticleGetEmission(object)
 
 \[P\] \[X\] \[static\]  
 Get particle emit frequency on **object** (count per second).
@@ -743,22 +739,22 @@ Detail
 
 Particle emitter will always step by 1/60 seconds.
 
-Parameters
+### Parameters
 
 **object**
 
-### ParticleSetEmission(object, count)
+## ParticleSetEmission(object, count)
 
 \[P\] \[X\] \[static\]  
 Set particle emit frequency on **object** (count per second).
 
-Parameters
+### Parameters
 
 **object**
 
 **count**
 
-## Game Resource
+# Game Resource
 
 There are two resource pool provided by engine: **global** and **stage**. They are managed separately.
 
@@ -814,26 +810,26 @@ RenderTarget
 
 Note that a **RenderTarget** can be both input and output of rendering. Do input and output at the same time may cause error and the engine dose not check that.
 
-### RemoveResource(poolType)
+## RemoveResource(poolType)
 
 \[P\] \[X\] \[static\]  
 Clear a resources pool. **poolType** can be "global" or "stage".
 
 If a resource is in use, it will not be released until all usages are end.
 
-Parameters
+### Parameters
 
 **poolType**
 string
 
-### RemoveResource(poolType, resType, name)
+## RemoveResource(poolType, resType, name)
 
 \[P\] \[X\] \[static\]  
 Remove a resource from a pool. **poolType** can be "global" or "stage".
 
 If a resource is in use, it will not be released until all usages are end.
 
-Parameters
+### Parameters
 
 **poolType**
 string
@@ -844,7 +840,7 @@ number Resource type code
 **name**
 string
 
-### CheckRes(type, name)
+## CheckRes(type, name)
 
 \[P\] \[X\] \[static\]  
 Returns name of the pool where a resource is located. Usually used to check if a resource exists.
@@ -855,7 +851,7 @@ Will search in **global** pool at first, then **stage** pool.
 
 Returns **nil** if resource not exists.
 
-Parameters
+### Parameters
 
 **type**
 number
@@ -863,44 +859,44 @@ number
 **name**
 string
 
-Returns
+### Returns
 
 string
 
-### EnumRes(type)
+## EnumRes(type)
 
 \[P\] \[X\] \[static\]  
 Returns arrays of all resource names in **global** and **stage** pool.
 
-Parameters
+### Parameters
 
 **type**
 number Resource type code
 
-Returns
+### Returns
 
 table, table
 
-### GetTextureSize(name)
+## GetTextureSize(name)
 
 \[P\] \[X\] \[static\]  
 Returns width and height of a texture resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-Returns
+### Returns
 
 number, number
 
-### LoadTexture(name, path, mipmap)
+## LoadTexture(name, path, mipmap)
 
 \[P\] \[X\] \[static\]  
 Load a texture resource from file.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -911,7 +907,7 @@ string
 **mipmap**
 boolean \[optional\] Default is **false**
 
-### LoadImage(name, tex\_name, x, y, w, h, a, b, rect)
+## LoadImage(name, tex\_name, x, y, w, h, a, b, rect)
 
 \[P\] \[X\] \[static\]  
 Load a image resource from a texture resource.
@@ -926,7 +922,7 @@ Detail
 
 When a image is assigned to **img** property of an object, collision box parameters will be assigned to the object.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -955,7 +951,7 @@ number \[optional\]
 **rect**
 boolean \[optional\]
 
-### SetImageState(name, blendMode, vertexColor1, vertexColor2, vertexColor3, vertexColor4)
+## SetImageState(name, blendMode, vertexColor1, vertexColor2, vertexColor3, vertexColor4)
 
 \[P\] \[X\] \[static\]  
 Set parameters of a image resource. Optional vertex color parameters can be 1 or 4.
@@ -980,7 +976,7 @@ Available **blendMode**:
 
 "add+rev" addition for vertex color, reverse subtraction for blend
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1000,12 +996,12 @@ lstg::Color \[optional\]
 **vertexColor4**
 lstg::Color \[optional\]
 
-### SetImageCenter(name, x, y)
+## SetImageCenter(name, x, y)
 
 \[P\] \[X\] \[static\]  
 Set center of an image resource to (x, y) relative to its left-top.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1016,7 +1012,7 @@ number
 **y**
 number
 
-### LoadAnimation(name, tex\_name, x, y, w, h, n, m, interval, a, b, rect)
+## LoadAnimation(name, tex\_name, x, y, w, h, n, m, interval, a, b, rect)
 
 \[P\] \[X\] \[static\]  
 Load an animation resource.
@@ -1033,7 +1029,7 @@ Load an animation resource.
 
 Animations are always played repeatedly.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1056,12 +1052,12 @@ number
 **a, b, rect**
 number, number, boolean \[optional\]
 
-### SetAnimationState(name, blend\_mode, vertex\_color1, vertex\_color2, vertex\_color3, vertex\_color4)
+## SetAnimationState(name, blend\_mode, vertex\_color1, vertex\_color2, vertex\_color3, vertex\_color4)
 
 \[P\] \[X\] \[static\]  
 Similar to **SetImageState**.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1081,12 +1077,12 @@ lstg::Color \[optional\]
 **vertex\_color4**
 lstg::Color \[optional\]
 
-### SetAnimationCenter(name, x, y)
+## SetAnimationCenter(name, x, y)
 
 \[P\] \[X\] \[static\]  
 Similar to **SetImageCenter**.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1097,7 +1093,7 @@ number
 **y**
 number
 
-### LoadPS(name, def\_file, img\_name, a, b, rect)
+## LoadPS(name, def\_file, img\_name, a, b, rect)
 
 \[P\] \[X\] \[static\]  
 Load a particle resource.
@@ -1110,7 +1106,7 @@ Load a particle resource.
 
 Supports HGE format.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1130,7 +1126,7 @@ number \[optional\]
 **rect**
 boolean \[optional\]
 
-### LoadFont(name, def\_file, bind\_tex \[optional\], mipmap)
+## LoadFont(name, def\_file, bind\_tex \[optional\], mipmap)
 
 \[P\] \[X\] \[static\]  
 Load a texture font resource.
@@ -1147,7 +1143,7 @@ Detail
 
 For HGE format, texture file will be searched at the same directory of **def\_file**.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1161,14 +1157,14 @@ string
 **mipmap**
 boolean \[optional\] Default is **true**.
 
-### SetFontState(name, blendMode, color)
+## SetFontState(name, blendMode, color)
 
 \[P\] \[X\] \[static\]  
 (P) Set status of a texture font resource.
 
 (X) Set status of a font resource.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1179,7 +1175,7 @@ string
 **color**
 lstg::Color \[optional\]
 
-### LoadTTF(name, path, width, height)
+## LoadTTF(name, path, width, height)
 
 \[P\] \[X\] \[static\]  
 Load a TTF font resource.
@@ -1190,7 +1186,7 @@ Load a TTF font resource.
 
 *   (X) **width** specifies size of font.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1204,7 +1200,7 @@ number
 **height**
 number
 
-### LoadSound(name, path)
+## LoadSound(name, path)
 
 \[P\] \[X\] \[static\]  
 Load a sound resource.
@@ -1219,7 +1215,7 @@ Detail
 
 WAV file of non-standard or compressed format is not supported.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1227,7 +1223,7 @@ string
 **path**
 string
 
-### LoadMusic(name, path, loop\_end, loop\_duration)
+## LoadMusic(name, path, loop\_end, loop\_duration)
 
 \[P\] \[X\] \[static\]  
 Load a music resource.
@@ -1244,7 +1240,7 @@ Detail
 
 The looping function is implemented by decoder so it's completely seamless.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1258,14 +1254,14 @@ number
 **loop\_duration**
 number
 
-### LoadFX(name, path)
+## LoadFX(name, path)
 
 \[P\] \[static\]  
 Load a shader resource.
 
 **path** specifies path of FX format file.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1273,7 +1269,7 @@ string
 **path**
 string
 
-### LoadFX(name, fShader, vShader, isString)
+## LoadFX(name, fShader, vShader, isString)
 
 \[X\] \[static\]  
 Load a shader resource.
@@ -1284,7 +1280,7 @@ Load a shader resource.
 
 *   **isString** specifies if **fShader** and **vShader** is string content rather than path.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1298,31 +1294,31 @@ string \[optional\]
 **isString**
 boolean \[optional\]
 
-### CreateRenderTarget(name)
+## CreateRenderTarget(name)
 
 \[P\] \[X\] \[static\]  
 Create a **RenderTarget**.
 
 *   (P) Will be treated as texture resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### IsRenderTarget(name)
+## IsRenderTarget(name)
 
 \[P\] \[X\] \[static\] \[deprecated in X\]  
 (P) Check if a texture resource is **RenderTarget**.
 
 (X) Check if a render target resource exists.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-## Render
+# Render
 
 *   LuaSTG uses Cartesian coordinate system as screen coordinate system, which means right and up are positive direction. The original point is the left-bottom of screen.
 
@@ -1334,33 +1330,33 @@ string
 
 **RenderTarget** cannot be rendered when under using.
 
-### BeginScene()
+## BeginScene()
 
 \[P\] \[X\] \[static\]  
 Notice engine the beginning of rendering. Must invoked in **RenderFunc**.
 
 All render functions should be invoked between **BeginScene** and **EndScene**.
 
-### EndScene()
+## EndScene()
 
 \[P\] \[X\] \[static\]  
 Notice engine the ending of rendering. Must invoked in **RenderFunc**.
 
-### RenderClear(lstg::Color)
+## RenderClear(lstg::Color)
 
 \[P\] \[X\] \[static\]  
 Clear screen with specified color. Will also clear z-buffer if enabled.
 
-Parameters
+### Parameters
 
 **lstg::Color**
 
-### SetViewport(left, right, bottom, top)
+## SetViewport(left, right, bottom, top)
 
 \[P\] \[X\] \[static\]  
 Set viewport. Will affect clipping and rendering.
 
-Parameters
+### Parameters
 
 **left**
 number
@@ -1374,7 +1370,7 @@ number
 **top**
 number
 
-### SetOrtho(left, right, bottom, top)
+## SetOrtho(left, right, bottom, top)
 
 \[P\] \[X\] \[static\]  
 Set orthogonal projection.
@@ -1385,7 +1381,7 @@ Detail
 
 (X) Z range will be \[-1024, 1024\].
 
-Parameters
+### Parameters
 
 **left**
 number
@@ -1399,7 +1395,7 @@ number
 **top**
 number
 
-### SetPerspective(eyeX, eyeY, eyeZ, atX, atY, atZ, upX, upY, upZ, fovy, aspect, zn, zf)
+## SetPerspective(eyeX, eyeY, eyeZ, atX, atY, atZ, upX, upY, upZ, fovy, aspect, zn, zf)
 
 \[P\] \[X\] \[static\]  
 Set perspective projection.
@@ -1416,7 +1412,7 @@ Set perspective projection.
 
 *   **zn, zf** specifies z-near and z-far plane.
 
-Parameters
+### Parameters
 
 **eyeX, eyeY, eyeZ**
 number, number, number
@@ -1439,7 +1435,7 @@ number
 **zf**
 number
 
-### Render(image\_name, x, y, rot, hscale, vscale, z)
+## Render(image\_name, x, y, rot, hscale, vscale, z)
 
 \[P\] \[X\] \[static\]  
 Render an image.
@@ -1454,7 +1450,7 @@ Render an image.
 
 Will be affected by the global scale factor.
 
-Parameters
+### Parameters
 
 **image\_name**
 string
@@ -1477,12 +1473,12 @@ number \[optional\] Default is **hscale** or **1**.
 **z**
 number= \[optional\] Default is **0.5**.
 
-### RenderRect(image\_name, left, right, bottom, top)
+## RenderRect(image\_name, left, right, bottom, top)
 
 \[P\] \[X\] \[static\]  
 Render an image in the specified rectangle. Z position will be **0.5**.
 
-Parameters
+### Parameters
 
 **image\_name**
 string
@@ -1499,12 +1495,12 @@ number
 **top**
 number
 
-### Render4V(image\_name, x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4)
+## Render4V(image\_name, x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4)
 
 \[P\] \[X\] \[static\]  
 Render an image in specified vertex positions.
 
-Parameters
+### Parameters
 
 **image\_name**
 string
@@ -1521,12 +1517,12 @@ number, number,number
 **x4, y4, z4**
 number, number,number
 
-### SetFog()
+## SetFog()
 
 \[P\] \[X\] \[static\]  
 Clear fog effect.
 
-### SetFog(near, far, color)
+## SetFog(near, far, color)
 
 \[P\] \[X\] \[static\]  
 Set fog effect.
@@ -1537,7 +1533,7 @@ Set fog effect.
 
 *   Otherwise, linear algorism will be used and **near, far** will be range parameter.
 
-Parameters
+### Parameters
 
 **near**
 number
@@ -1548,7 +1544,7 @@ number
 **color**
 lstg::Color \[optional\] Default is **0x00FFFFFF**.
 
-### RenderText(name, text, x, y, scale, align)
+## RenderText(name, text, x, y, scale, align)
 
 \[P\] \[X\] \[static\]  
 Render a texture font resource.
@@ -1575,7 +1571,7 @@ LB: 8 / MB: 9 / RB: 10
 
 *   This function is overwritten in core script and has different parameters.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1595,7 +1591,7 @@ number \[optional\] Default is **1**.
 **align**
 number \[optional\] Default is **5**.
 
-### RenderTexture(tex\_name, blend, vertex1, vertex2, vertex3, vertex4)
+## RenderTexture(tex\_name, blend, vertex1, vertex2, vertex3, vertex4)
 
 \[P\] \[X\] \[static\]  
 Render a texture resource.
@@ -1616,7 +1612,7 @@ vertex1-4 specify vertices and shoudl have following fields:
 
 \[6\] = color
 
-Parameters
+### Parameters
 
 **tex\_name**
 string
@@ -1636,7 +1632,7 @@ table
 **vertex4**
 table
 
-### RenderTTF(name, text, left, right, bottom, top, format, color, scale)
+## RenderTTF(name, text, left, right, bottom, top, format, color, scale)
 
 \[P\] \[X\] \[static\]  
 Render a TTF font resource.
@@ -1659,7 +1655,7 @@ Will be affected by the global scale factor.
 
 *   This function is overwritten in core script and has different parameters.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1688,9 +1684,9 @@ lstg::Color
 **scale**
 number \[optional\] Default is **1**.
 
-## Post Effect
+# Post Effect
 
-### PushRenderTarget(name)
+## PushRenderTarget(name)
 
 \[P\] \[X\] \[static\]  
 Push a render target into render target stack and use it as render output.
@@ -1706,17 +1702,17 @@ Usages should satisfy:
 **...**
 
 **PopRenderTarget()**
-Parameters
+### Parameters
 
 **name**
 string
 
-### PopRenderTarget()
+## PopRenderTarget()
 
 \[P\] \[X\] \[static\]  
 Pop a render target from render target stack.
 
-### PostEffect(name, fx\_name, blend, args)
+## PostEffect(name, fx\_name, blend, args)
 
 \[P\] \[X\] \[static\]  
 Apply post effect and render result to screen. Values in **args** will be passed to shader.
@@ -1739,7 +1735,7 @@ VIEWPORT: size of viewport (float4)
 
 SCREENSIZE: size of screen (float4)
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1753,7 +1749,7 @@ string
 **args**
 table \[optional\]
 
-### PostEffectCapture()
+## PostEffectCapture()
 
 \[P\] \[X\] \[static\] \[deprecated in X\]  
 A shortcut to begin post effect.
@@ -1762,7 +1758,7 @@ Equivalent to:
 
 **PushRenderTarget(InternalRenderTarget)**
 
-### PostEffectApply(fx\_name, blend, args)
+## PostEffectApply(fx\_name, blend, args)
 
 \[P\] \[X\] \[static\] \[deprecated in X\]  
 A shortcut to finish post effect. An internal render target is used.
@@ -1779,7 +1775,7 @@ Usages should satisfy:
 **...**
 
 **PostEffectApply(...)**
-Parameters
+### Parameters
 
 **fx\_name**
 string
@@ -1790,9 +1786,9 @@ string
 **args**
 table \[optional\]
 
-## Sound
+# Sound
 
-### PlaySound(name, vol, pan)
+## PlaySound(name, vol, pan)
 
 \[P\] \[X\] \[static\]  
 Play a sound resource.
@@ -1805,7 +1801,7 @@ Detail
 
 A **sound** will be interrupted if it's played again.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1816,51 +1812,51 @@ number
 **pan**
 number \[optional\] Default is **0**.
 
-### StopSound(name)
+## StopSound(name)
 
 \[P\] \[X\] \[static\]  
 Stop a sound resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### PauseSound(name)
+## PauseSound(name)
 
 \[P\] \[X\] \[static\]  
 Pause a sound resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### ResumeSound(name)
+## ResumeSound(name)
 
 \[P\] \[X\] \[static\]  
 Resume a sound resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### GetSoundState(name)
+## GetSoundState(name)
 
 \[P\] \[X\] \[static\]  
 Returns status of a sound resource. Will return "paused", "playing" or "stopped".
 
-Parameters
+### Parameters
 
 **name**
 string
 
-Returns
+### Returns
 
 string
 
-### PlayMusic(name, vol, position)
+## PlayMusic(name, vol, position)
 
 \[P\] \[X\] \[static\]  
 Play a music resource.
@@ -1869,7 +1865,7 @@ Play a music resource.
 
 *   **position** specifies start position in seconds.
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1880,70 +1876,70 @@ number \[optional\] Default is **1**.
 **position**
 number \[optional\] Default is **0**.
 
-### StopMusic(name)
+## StopMusic(name)
 
 \[P\] \[X\] \[static\]  
 Stop a music resource. Will set playback position to the beginning.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### PauseMusic(name)
+## PauseMusic(name)
 
 \[P\] \[X\] \[static\]  
 Pause a music resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### ResumeMusic(name)
+## ResumeMusic(name)
 
 \[P\] \[X\] \[static\]  
 Resume a music resource.
 
-Parameters
+### Parameters
 
 **name**
 string
 
-### GetMusicState(name)
+## GetMusicState(name)
 
 \[P\] \[X\] \[static\]  
 Returns status of a music resource. Will return "paused", "playing" or "stopped".
 
-Parameters
+### Parameters
 
 **name**
 string
 
-Returns
+### Returns
 
 string
 
-### SetSEVolume(vol)
+## SetSEVolume(vol)
 
 \[P\] \[X\] \[static\]  
 Set global volume factor for sound resources. The value will be multiplied to **vol** parameter of **PlaySound**. Will not affect playing sounds.
 
 *   (P) **vol** should in range \[0, 1\].
 
-Parameters
+### Parameters
 
 **vol**
 number
 
-### SetSEVolume(name, vol)
+## SetSEVolume(name, vol)
 
 \[X\] \[static\]  
 Set volume of specified **sound**. Will affect playing sounds.
 
 *   **vol** should in range \[0, 1\].
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1951,26 +1947,26 @@ string
 **vol**
 number
 
-### SetBGMVolume(vol)
+## SetBGMVolume(vol)
 
 \[P\] \[X\] \[static\]  
 Set global volume factor for music resources. The value will be multiplied to **vol** parameter of **PlayMusic**. Will not affect playing musics.
 
 *   (P) **vol** should in range \[0, 1\].
 
-Parameters
+### Parameters
 
 **vol**
 number
 
-### SetBGMVolume(name, vol)
+## SetBGMVolume(name, vol)
 
 \[P\] \[X\] \[static\]  
 Set volume of specified **sound**. Will affect playing musics.
 
 *   **vol** should in range \[0, 1\].
 
-Parameters
+### Parameters
 
 **name**
 string
@@ -1978,13 +1974,13 @@ string
 **vol**
 number
 
-## Input
+# Input
 
 (P) Gamepad input is mapped to code 0x92 - 0xB1.
 
 (X) Gamepad input is mapped dynamically to existing codes.
 
-### GetKeyState(code)
+## GetKeyState(code)
 
 \[P\] \[X\] \[static\]  
 Check if key corresponding to **code** is pressed.
@@ -1994,25 +1990,25 @@ Detail
 *   (P) **code** is **VK\_CODE** defined by microsoft.
 *   (X) **code** is **EventKeyboard::KeyCode** defined by cocos.
 
-Parameters
+### Parameters
 
 **code**
 number
 
-Returns
+### Returns
 
 boolean
 
-### GetLastKey()
+## GetLastKey()
 
 \[P\] \[X\] \[static\]  
 Returns code of last pressed key.
 
-Returns
+### Returns
 
 number
 
-### GetLastChar()
+## GetLastChar()
 
 \[P\] \[X\] \[static\] \[deprecated in X\]  
 
@@ -2020,57 +2016,57 @@ number
 *   (X) Do nothing.
     
 
-Returns
+### Returns
 
 string
 
-### GetMousePosition()
+## GetMousePosition()
 
 \[P\] \[X\] \[static\]  
 (P) Get mouse position in pixels starts from the bottom left of the window.
 
 (X) Get mouse position in screen coordinates starts from the bottom left of the window.
 
-Returns
+### Returns
 
 number,number
 
-### GetMouseState(button)
+## GetMouseState(button)
 
 \[P\] \[X\] \[static\]  
 Check if mouse button is pressed.
 
 *   **button** specifies button to check. 0/1/2 correspond to left/middle/right.
 
-Parameters
+### Parameters
 
 **button**
 number
 
-Returns
+### Returns
 
 boolean
 
-## Misc
+# Misc
 
-### Snapshot(file\_path)
+## Snapshot(file\_path)
 
 \[P\] \[X\] \[static\]  
 Take a snapshot of screen and save to **file\_path** in PNG format.
 
-Parameters
+### Parameters
 
 **file\_path**
 string
 
-### Execute(path, arguments, directory, wait)
+## Execute(path, arguments, directory, wait)
 
 \[P\] \[static\]  
 Execute an external program at **path**.
 
 Returns **true** on success, **false** on failure.
 
-Parameters
+### Parameters
 
 **path**
 string
@@ -2084,101 +2080,101 @@ string \[optional\]
 **wait**
 boolean \[optional\] Default is **true**.
 
-Returns
+### Returns
 
 boolean
 
-## Math
+# Math
 
 The following trigonometric functions accept degree values.
 
-### sin(ang)
+## sin(ang)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **ang**
 
-### cos(ang)
+## cos(ang)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **ang**
 
-### asin(v)
+## asin(v)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **v**
 
-### acos(v)
+## acos(v)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **v**
 
-### tan(ang)
+## tan(ang)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **ang**
 
-### atan(v)
+## atan(v)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **v**
 
-### atan2(y,x)
+## atan2(y,x)
 
 \[P\] \[X\] \[static\]  
 
-Parameters
+### Parameters
 
 **y,x**
 
-## Class Constructor
+# Class Constructor
 
-### Rand()
+## Rand()
 
 \[P\] \[X\] \[static\]  
 Create a **RNG** object.
 
-Returns
+### Returns
 
 **RNG**
 
-### Color(argb)
+## Color(argb)
 
 \[P\] \[X\] \[static\]  
 Create a **Color** object.
 
-Parameters
+### Parameters
 
 **argb**
 number
 
-Returns
+### Returns
 
 lstg::Color
 
-### Color(a, r, g, b)
+## Color(a, r, g, b)
 
 \[P\] \[X\] \[static\]  
 Create a **Color** object.
 
-Parameters
+### Parameters
 
 **a**
 number
@@ -2192,66 +2188,66 @@ number
 **b**
 number
 
-Returns
+### Returns
 
 lstg::Color
 
-### BentLaserData()
+## BentLaserData()
 
 \[P\] \[X\] \[static\]  
 Create a **BentLaserData** object.
 
-Returns
+### Returns
 
 **BentLaserData**
 
-## Debug
+# Debug
 
-### ObjTable()
+## ObjTable()
 
 \[P\] \[X\] \[static\]  
 Returns the table where game objects are stored.
 
-Returns
+### Returns
 
 table
 
-## Global Callback
+# Global Callback
 
 Following functions should be defined in global namespace and will be invoked by the engine. **They are already defined in the core script.**
 
-### GameInit()
+## GameInit()
 
 \[P\] \[X\] \[static\]  
 Will be invoked after the initialization of engine finished.
 
-### FocusLoseFunc()
+## FocusLoseFunc()
 
 \[P\] \[X\] \[static\]  
 Will be invoked when the window lose focus.
 
-### FocusGainFunc()
+## FocusGainFunc()
 
 \[P\] \[X\] \[static\]  
 Will be invoked when the window get focus.
 
-### FrameFunc()
+## FrameFunc()
 
 \[P\] \[X\] \[static\]  
 Will be invoked every frame to process all frame logic.
 
 Game will exit if it returns **true**.
 
-Returns
+### Returns
 
 boolean
 
-### RenderFunc()
+## RenderFunc()
 
 \[P\] \[X\] \[static\]  
 Will be invoked every frame to process all render instructions.
 
-## Color Class
+# Color Class
 
 **lstg::Color** (**Color** for short) class is used to represent a 32-bit color. The a/r/g/b component represents alpha/red/green/blue value.
 
@@ -2263,39 +2259,39 @@ Will be invoked every frame to process all render instructions.
 *   (X) Other methods and custom constructor are extended in Lua scripts. Please refer to the document or source code of LuaSTG-x.
 *   A **Color** object is a Lua **userdata**.
 
-### ARGB()
+## ARGB()
 
 \[P\] \[X\]  
 Returns a, r, g, b components respectively.
 
-Returns
+### Returns
 
 number, number, number, number
 
-### unpack()
+## unpack()
 
 \[X\]  
 Returns r, g, b, a components respectively.
 
-Returns
+### Returns
 
 number, number, number, number
 
-### unpackFloat()
+## unpackFloat()
 
 \[X\]  
 Returns r, g, b, a components scaled to \[0, 1\] respectively.
 
-Returns
+### Returns
 
 number, number, number, number
 
-### set(R, G, B, A)
+## set(R, G, B, A)
 
 \[X\]  
 Set values of components. Alpha component is optional. Returns **self**.
 
-Parameters
+### Parameters
 
 **R**
 number
@@ -2309,16 +2305,16 @@ number
 **A**
 number \[optional\]
 
-Returns
+### Returns
 
 Color
 
-### setFloat(R, G, B, A)
+## setFloat(R, G, B, A)
 
 \[X\]  
 Set values of components in range \[0, 1\]. Alpha component is optional. Returns **self**.
 
-Parameters
+### Parameters
 
 **R**
 number
@@ -2332,25 +2328,25 @@ number
 **A**
 number \[optional\]
 
-Returns
+### Returns
 
 Color
 
-### clone()
+## clone()
 
 \[P\] \[X\] \[static\]  
 Returns a clone of the color.
 
-Returns
+### Returns
 
 Color
 
-### (meta)\_\_eq(lhs, rhs)
+## (meta)\_\_eq(lhs, rhs)
 
 \[P\] \[X\] \[static\]  
 Returns whether two color values are equal.
 
-Parameters
+### Parameters
 
 **lhs**
 Color
@@ -2358,16 +2354,16 @@ Color
 **rhs**
 Color
 
-Returns
+### Returns
 
 boolean
 
-### (meta)\_\_add(lhs, rhs)
+## (meta)\_\_add(lhs, rhs)
 
 \[P\] \[X\] \[static\]  
 Add two color values component-wise.
 
-Parameters
+### Parameters
 
 **lhs**
 Color
@@ -2375,16 +2371,16 @@ Color
 **rhs**
 Color
 
-Returns
+### Returns
 
 Color
 
-### (meta)\_\_sub(lhs, rhs)
+## (meta)\_\_sub(lhs, rhs)
 
 \[P\] \[X\] \[static\]  
 Subtract two color values component-wise.
 
-Parameters
+### Parameters
 
 **lhs**
 Color
@@ -2392,11 +2388,11 @@ Color
 **rhs**
 Color
 
-Returns
+### Returns
 
 Color
 
-### (meta)\_\_mul(lhs, rhs)
+## (meta)\_\_mul(lhs, rhs)
 
 \[P\] \[X\] \[static\]  
 When passed with two Color objects:
@@ -2407,7 +2403,7 @@ When passed with a Color object and a number:
 
 Multiply components with a number.
 
-Parameters
+### Parameters
 
 **lhs**
 Color
@@ -2415,25 +2411,25 @@ Color
 **rhs**
 Color
 
-Returns
+### Returns
 
 Color
 
-### (meta)\_\_tostring(self)
+## (meta)\_\_tostring(self)
 
 \[P\] \[X\] \[static\]  
 Returns decription of the color value.
 
-Parameters
+### Parameters
 
 **self**
 Color
 
-Returns
+### Returns
 
 string
 
-## RNG Class
+# RNG Class
 
 **RNG** (random number generator) class is used for generating pseudo random number.
 
@@ -2442,31 +2438,31 @@ string
 
 Default global **RNG** object is implemented by **lstg::Random** class in LuaSTG-x and has other methods. Please refer to the document or source code of LuaSTG-x.
 
-### Seed(seed)
+## Seed(seed)
 
 \[P\] \[X\]  
 Set seed. **seed** shoule in range \[0, 2^32-1\].
 
-Parameters
+### Parameters
 
 **seed**
 number
 
-### GetSeed()
+## GetSeed()
 
 \[P\] \[X\]  
 Returns the seed.
 
-Returns
+### Returns
 
 number
 
-### Int(min, max)
+## Int(min, max)
 
 \[P\] \[X\]  
 Returns a random integer in range \[min, max\]. **min** should not be bigger than **max**.
 
-Parameters
+### Parameters
 
 **min**
 number
@@ -2474,16 +2470,16 @@ number
 **max**
 number
 
-Returns
+### Returns
 
 number
 
-### Float(min, max)
+## Float(min, max)
 
 \[P\] \[X\]  
 Returns a random float in range \[min, max\]. **min** should not be bigger than **max**.
 
-Parameters
+### Parameters
 
 **min**
 number
@@ -2491,20 +2487,20 @@ number
 **max**
 number
 
-Returns
+### Returns
 
 number
 
-### Sign()
+## Sign()
 
 \[P\] \[X\]  
 Returns **1** or **\-1** randomly.
 
-Returns
+### Returns
 
 number
 
-## BentLaserData Class
+# BentLaserData Class
 
 **BentLaserData** class is used to control bent laser (aka curvy laser) function provided by the engine.
 
@@ -2523,7 +2519,7 @@ For the sake of brevity, we call the first node of bent laser **"head"**, the la
 
 **BentLaserData** is implemented by **lstg::GameObjectBentLaser** class in LuaSTG-x and has different methods. Please refer to the document or source code of LuaSTG-x.
 
-### Update(obj, length, width)
+## Update(obj, length, width)
 
 \[P\]  
 Add a new node to bent laser. Its position will be **(obj.x, obj.y)**.
@@ -2532,7 +2528,7 @@ Add a new node to bent laser. Its position will be **(obj.x, obj.y)**.
 
 *   **width** specifies the width property of node.
 
-Parameters
+### Parameters
 
 **obj**
 object
@@ -2543,12 +2539,12 @@ number
 **width**
 number
 
-### Release()
+## Release()
 
 \[P\]  
 Legacy of old version. Do nothing.
 
-### Render(texName, blend, color, texLeft, texTop, texWidth, texHeight, scale)
+## Render(texName, blend, color, texLeft, texTop, texWidth, texHeight, scale)
 
 \[P\]  
 Render bent laser.
@@ -2565,7 +2561,7 @@ Render bent laser.
 
 Will be affected by the global scale factor.
 
-Parameters
+### Parameters
 
 **texName**
 string
@@ -2591,7 +2587,7 @@ number
 **scale**
 number
 
-### CollisionCheck(x, y, rot, a, b, rect)
+## CollisionCheck(x, y, rot, a, b, rect)
 
 \[P\]  
 Do collision check with a fake object as if it has given properties.
@@ -2602,7 +2598,7 @@ Detail
 
 Each node will be treated as a circle whose radius is half of the width.
 
-Parameters
+### Parameters
 
 **x**
 number
@@ -2622,15 +2618,15 @@ number \[optional\] Default is **0**.
 **rect**
 boolean \[optional\] Default is **false**.
 
-Returns
+### Returns
 
 boolean
 
-### BoundCheck()
+## BoundCheck()
 
 \[P\]  
 Check if all nodes' position are in the range set by **SetBound()**.
 
-Returns
+### Returns
 
 boolean
