@@ -88,13 +88,13 @@ Game inspector provides many utilities. Now it will only show on desktop platfor
 
   Note that the `rot` property always means the direction of `a` axis.
 
-* New properties: `res`, `rc`, `rm`, `color`, `A`, `R`, `G`, `B`, `rm`, `light`. Only enabled when game class is defined with `xclass`.
+* New properties: `res`, `rc`, `rm`, `color`, `A`, `R`, `G`, `B`, `light`. Only enabled when game class is defined with `xclass`.
 * New properties: `z`, `dz`, `vz`, `az`, `zscale`, `quat`. Only enabled when game class is defined with `xclass` and inherits `object3d`.
 * `res`: Returns resource object bind to the game object. Same as the `img` property when assigned.
 * `rc`: reaource component, readonly. Returns when a font/particle/texture resource is bind to the game object.
   * font resource: returns `cocos::Label` object. See doc at `doc/cocos/cc_2d/Label.lua`.
-  * font resource: returns `ParticlePool` object. See doc at `doc/lstg/particle_pool.lua`.
-  * font resource: returns `cocos::V3F_C4B_T2F*`. See doc at `doc/cocos/lua.lua`.
+  * particle resource: returns `ParticlePool` object. See doc at `doc/lstg/particle_pool.lua`.
+  * texture resource: returns `cocos::V3F_C4B_T2F*`. See doc at `doc/cocos/lua.lua`.
 * `rm`: render mode for default rendering. Will override render mode of bind resource. Returns `RenderMode` object. Can assign `RenderMode` object or its name.
 * `color`: blend color for default rendering. Will override blend color of bind resource. Returns `Color` object. Can assign `Color` object. Note that it's a copy of 'real' value.
 * `A`, `R`, `G`, `B`: a/r/g/b component of `color`. Returns number in [0, 255]. Can assign number.
