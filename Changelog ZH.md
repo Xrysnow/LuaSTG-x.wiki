@@ -1,7 +1,30 @@
 ## LuaSTG-x更新日志
 
+### TP8.1
+WIP
+
+* [更新] 更新cocos2d-x-imgui
+* [更新] 更新cocos2d-x-live2d
+* [更新] 更新cLaTeXMath
+* [新增] 增加cjson
+* [更新] 引擎：ResourcePack::loadFile()增加报错信息
+* [更新] 引擎：默认禁用对高性能GPU的请求
+* [更新] 引擎：lstg.DoFile()增加返回值
+* [更新] 引擎：全局碰撞体缩放可以单独设置，不再与全局图像缩放绑定
+* [新增] 引擎：增加lstg.SetGlobalImageScale() lstg.GetGlobalImageScale()
+* [新增] 引擎：增加lstg.SetGlobalColliderScale() lstg.GetGlobalColliderScale()
+* [新增] 引擎：增加ResFont::getFontAscender()
+* [新增] 引擎：增加ResFont::render()
+* [修复] 引擎：修复ResFont::enableOutline()
+* [修复] 引擎：修复字体渲染时的混合模式
+* [修复] 引擎：修复RenderMode的混合操作
+* [修复] 引擎：修复音频资源销毁后仍在播放的问题
+* [修复] 引擎：修复macOS版本的编译和基本运行
+* [新增] Lua：增加util.csv，用于读取csv文件
+* [新增] Lua：增加多个数学函数
+
 ### TP8.0
-开发中
+20200810
 
 * [新增] 增加可视化游戏编辑器
 * [更新] ImGui：更新ImGui
@@ -18,6 +41,7 @@
 * [新增] 引擎：增加lstg.RC4XOR()
 * [更新] Lua：更新大量脚本
 * [修复] 修复若干bug
+* 发布Windows/Android版本
 
 ### TP7.1
 20200528
