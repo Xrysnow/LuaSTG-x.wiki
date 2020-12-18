@@ -1,9 +1,9 @@
-[Home](Home_EN)
-[Changelog (Chinese)](更新日志)
-[Core API Changes](Core API Changes)
-[Core API Manual](Core API Manual)
-\-
-[主页](主页)
-[更新日志](更新日志)
-[核心API变化](核心API变化)
-[核心API手册（英文）](Core API Manual)
+[Home](Home_EN)  
+[Changelog (Chinese)](更新日志)  
+[Core API Changes](Core_API_Changes)  
+[Core API Manual](Core_API_Manual)  
+\-  
+[主页](主页)  
+[更新日志](更新日志)  
+[核心API变化](核心API变化)  
+[核心API手册（英文）](Core_API_Manual)  
