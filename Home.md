@@ -1,6 +1,6 @@
 ## English
 [Home](Home_EN)  
-[Changelog (Chinese)](更新日志)  
+[Changelog](Changelog)  
 [Core API Changes](Core_API_Changes)  
 [Core API Manual](Core_API_Manual)  
 [Gallery](Gallery)  
